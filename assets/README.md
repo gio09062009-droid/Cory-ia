@@ -1,0 +1,1 @@
+Add the supplied Cory illustration here as cory-background.jpg. The website loads it from assets/cory-background.jpg as a full-screen background.
