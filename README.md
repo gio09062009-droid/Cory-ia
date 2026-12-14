@@ -5,32 +5,33 @@ Primera versión web de Cory AI, construida con HTML, CSS y JavaScript sin depen
 ## Incluye
 - Chat conectado al Worker de Cory AI.
 - Historial guardado localmente en este dispositivo.
+- Personalidad Deredere (Gemini) y modo Tsundere (Groq), si ambos secretos están configurados en Cloudflare.
 - Tema oscuro y claro.
 - Lectura de respuestas con la voz disponible en el navegador.
-- Notificaciones del navegador durante una sesión de 15 minutos (la página debe seguir abierta para recibirlas).
+- Notificaciones del navegador durante una sesión de 15 minutos. La página debe seguir abierta; no son notificaciones push en segundo plano.
 - Diseño adaptable a teléfonos y computadoras.
-- Caché básica para cargar la interfaz cuando no hay conexión.
+- Caché básica de la interfaz y de la imagen de fondo para uso sin conexión.
 
-## Agregar la ilustración original de Cory
-1. Abrí la carpeta `assets` del repositorio.
-2. Subí la imagen que compartiste.
-3. Poné exactamente este nombre: `cory-background.jpg`.
-4. La ruta final debe ser `assets/cory-background.jpg`.
+## Imagen de fondo
+La imagen actual está guardada en:
+`assets/file_0000000063e88212bc6dd4e89c310c31.png`
 
-La imagen se usa como fondo completo. Si la subís en PNG o WEBP, convertí el archivo a JPG o avisame para cambiar la ruta en el código.
+El CSS y el service worker usan esa misma ruta. Si se reemplaza la imagen, hay que actualizar ambas referencias.
 
 ## API
 La interfaz usa el Worker:
 `https://cory-ai-api.gio09062009.workers.dev`
 
-La clave de Gemini permanece en Cloudflare y no está incluida en los archivos del sitio.
+Las claves de Gemini y Groq permanecen en Cloudflare y no deben incluirse en los archivos públicos del sitio.
 
 ## Publicar con GitHub Pages
-Después de revisar y fusionar la rama `build/cory-v1` en `main`:
+La rama principal es `main`. En GitHub:
 1. Abrí Settings → Pages.
 2. En Build and deployment, elegí Deploy from a branch.
 3. Elegí `main` y la carpeta `/ (root)`.
 4. Guardá y esperá a que GitHub publique la página.
 
-## Límites conocidos de esta primera versión
-El modo flotante está reservado para una futura versión. Las notificaciones se apagan a los 15 minutos, pero no prometen funcionar si el navegador o el sistema cierra la página. La voz depende de las voces que ofrezca el dispositivo.
+## Límites conocidos
+- El modo flotante está reservado para una futura versión.
+- Las notificaciones solo funcionan mientras el navegador mantiene la página activa; el sistema puede suspenderlas.
+- La voz depende de las voces que ofrezca el dispositivo.
