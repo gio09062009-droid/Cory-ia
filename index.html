@@ -102,7 +102,8 @@
     $("personalityButton").addEventListener("click",()=>{personalityMode=personalityMode==="tsundere"?"deredere":"tsundere";localStorage.setItem(MODE_KEY,personalityMode);updatePersonalityUI();closeMenu();toast(personalityMode==="tsundere"?"😈 Modo Tsundere activado · Groq":"😇 Modo tierno activado · Gemini");});
     $("themeButton").addEventListener("click",()=>{setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");closeMenu()});
     $("detailsButton").addEventListener("click",()=>{$("detailsModal").hidden=false;closeMenu()});$("closeDetails").addEventListener("click",()=>$("detailsModal").hidden=true);$("detailsModal").addEventListener("click",e=>{if(e.target===$("detailsModal"))$("detailsModal").hidden=true});
-    $("micButton").addEventListener("click",toggleVoiceInput);\n    $("audioButton").addEventListener("click",()=>setAudio(!voiceEnabled));$("audioMenuButton").addEventListener("click",()=>{setAudio(!voiceEnabled);closeMenu()});
+    $("micButton").addEventListener("click",toggleVoiceInput);
+    $("audioButton").addEventListener("click",()=>setAudio(!voiceEnabled));$("audioMenuButton").addEventListener("click",()=>{setAudio(!voiceEnabled);closeMenu()});
     $("clearButton").addEventListener("click",()=>{if(confirm("¿Borrar todo el historial guardado en este dispositivo?")){history=[];saveHistory();renderHistory();toast("Conversación borrada.")}closeMenu()});
     $("notificationButton").addEventListener("click",()=>notificationsUntil>Date.now()?disableNotifications():enableNotifications());
     $("floatButton").addEventListener("click",()=>toast("El modo flotante todavía está en desarrollo."));
