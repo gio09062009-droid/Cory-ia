@@ -1,0 +1,6 @@
+name = "cory-ai-api"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+account_id = "82806b68c1c9b50406cd7fc0b4638c64"
+workers_dev = true
+keep_vars = true
