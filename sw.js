@@ -1,4 +1,4 @@
-const CACHE_NAME = "cory-ai-v7-elevenlabs";
+const CACHE_NAME = "cory-ai-v8-personality-voice";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./assets/livliv/1215-1074c5.livliv"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
